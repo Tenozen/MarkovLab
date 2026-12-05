@@ -1,0 +1,8 @@
+{
+    // Use the .venv that "uv sync" creates in this folder.
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+    // Testing panel (flask icon): discover the unittest tests in tests/.
+    "python.testing.unittestEnabled": true,
+    "python.testing.pytestEnabled": false,
+    "python.testing.unittestArgs": ["-v", "-s", "./tests", "-t", ".", "-p", "test_*.py"]
+}
