@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+# your own data file (the examples/ folder is kept)
+markovlab_workspace.json

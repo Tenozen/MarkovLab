@@ -1,0 +1,14 @@
+[project]
+name = "markovlab"
+version = "0.3.0"
+description = "Build, simulate and visualise finite-state discrete-time Markov chains (UPH OOP project)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "matplotlib>=3.6",
+]
+
+[tool.uv]
+# MarkovLab is run as a folder of scripts (main_gui.py, main.py), not
+# installed as a package, so uv only needs to install the dependencies.
+package = false
