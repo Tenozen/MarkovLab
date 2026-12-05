@@ -20,7 +20,7 @@ The original **text-menu version** (`main.py`) still works and uses exactly the 
 3. Start the program: `uv run main_gui.py`. Then press **Open example data** to load two example models and five finished experiments.
 4. Run the tests: `uv run python -m unittest`. The output should end with `OK`.
 
-No `uv` yet? See section 2. Prefer clicking? Double-click **`Start MarkovLab.bat`**.
+No `uv` yet? See section 2. Prefer clicking? Double-click **`Start MarkovLab.bat`**. It needs only Python and installs Matplotlib by itself.
 
 ---
 
@@ -29,7 +29,7 @@ No `uv` yet? See section 2. Prefer clicking? Double-click **`Start MarkovLab.bat
 | Requirement | Why | How to get it |
 | --- | --- | --- |
 | Python 3.9 or newer, with Tkinter | the language and the window toolkit | `uv` installs one automatically (see below). The python.org installer includes Tkinter by default. |
-| Matplotlib (version 3.6 or newer) | the charts | installed automatically by `uv`; or `py -m pip install matplotlib` |
+| Matplotlib (version 3.6 or newer) | the charts | installed automatically by `uv` or by `Start MarkovLab.bat`; or by hand with `py -m pip install matplotlib` |
 
 Nothing else is needed: no NumPy code of our own, no SciPy, no database. Matplotlib brings NumPy along as one of its own requirements.
 
@@ -42,7 +42,8 @@ The text menu (`main.py`) and the unit tests of the engine need only Python itse
 Unzip the project and double-click **`Start MarkovLab.bat`**.
 
 - If `uv` is installed, the launcher runs `uv run main_gui.py`. The first start downloads Matplotlib (and, if needed, a suitable Python) into a private `.venv` folder inside the project. This takes a minute once; later starts are fast.
-- Without `uv`, it tries `py main_gui.py`, then `python main_gui.py`. Matplotlib must then already be installed.
+- Without `uv`, it uses the Python that is already installed (`py`, otherwise `python`). If Matplotlib is missing, the launcher installs it first with `pip install -r requirements.txt`. This needs an internet connection once; later starts are fast.
+- If no Python is found at all, the launcher says so and shows where to get it.
 - The launcher contains no personal paths, so it works from any folder.
 - A console window stays open next to MarkovLab. Any error messages appear there, and the window does not close by itself if something goes wrong.
 
